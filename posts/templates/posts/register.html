@@ -1,0 +1,20 @@
+{% extends 'posts/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<h2>{% trans "Регистрация" %}</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">{% trans "Зарегистрироваться" %}</button>
+</form>
+
+<p>{% trans "Уже есть аккаунт?" %} <a href="{% url 'login' %}">{% trans "Войти" %}</a></p>
+{% endblock %}

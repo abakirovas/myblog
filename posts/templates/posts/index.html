@@ -1,0 +1,42 @@
+{% extends 'posts/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<h1>{% trans "Блог" %}</h1>
+
+<form method="get" action="{% url 'index' %}" class="mb-3">
+    <input type="text" name="q" placeholder="{% trans 'Поиск по постам...' %}" value="{{ query|default:'' }}">
+    <select name="category">
+        <option value="">{% trans "Все категории" %}</option>
+        {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="date_from">{% trans "С даты:" %}</label>
+    <input type="date" id="date_from" name="date_from" value="{{ date_from|default:'' }}">
+    <label for="date_to">{% trans "По дату:" %}</label>
+    <input type="date" id="date_to" name="date_to" value="{{ date_to|default:'' }}">
+
+    <button type="submit" class="btn btn-primary">{% trans "Фильтровать" %}</button>
+    <a href="{% url 'index' %}" class="btn btn-secondary">{% trans "Сбросить" %}</a>
+</form>
+
+<hr>
+
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h2><a href="{% url 'post_detail' slug=post.slug %}">{{ post.title }}</a></h2>
+        <p><b>{% trans "Категория" %}:</b> {{ post.category.name }}</p>
+        <p><b>{% trans "Дата публикации" %}:</b> {{ post.created_at|date:"d.m.Y" }}</p>
+        {% if post.image %}
+            <img src="{{ post.image.url }}" class="img-fluid mb-2">
+        {% endif %}
+        <p>{{ post.content|truncatechars:150 }}</p>
+    </div>
+</div>
+{% empty %}
+<p>{% trans "Постов не найдено." %}</p>
+{% endfor %}
+{% endblock %}

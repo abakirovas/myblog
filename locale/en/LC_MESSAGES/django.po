@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-20 11:50+0600\n"
+"PO-Revision-Date: 2025-11-20 12:00+0600\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Russian <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\posts\templates\posts\base.html:23
+msgid "Home"
+msgstr "Главная"
+
+#: .\posts\templates\posts\base.html:26
+msgid "Hello"
+msgstr "Привет"
+
+#: .\posts\templates\posts\base.html:30
+msgid "Logout"
+msgstr "Выйти"
+
+#: .\posts\templates\posts\base.html:34 .\posts\templates\posts\login.html:16
+#: .\posts\templates\posts\register.html:19
+msgid "Login"
+msgstr "Войти"
+
+#: .\posts\templates\posts\base.html:35 .\posts\templates\posts\login.html:19
+#: .\posts\templates\posts\register.html:16
+msgid "Register"
+msgstr "Зарегистрироваться"
+
+#: .\posts\templates\posts\base.html:43
+msgid "Russian"
+msgstr "Русский"
+
+#: .\posts\templates\posts\base.html:44
+msgid "English"
+msgstr "Английский"
+
+#: .\posts\templates\posts\index.html:5
+msgid "Blog"
+msgstr "Блог"
+
+#: .\posts\templates\posts\index.html:8
+msgid "Search posts..."
+msgstr "Поиск по постам..."
+
+#: .\posts\templates\posts\index.html:10
+msgid "All categories"
+msgstr "Все категории"
+
+#: .\posts\templates\posts\index.html:16
+msgid "From date:"
+msgstr "С даты:"
+
+#: .\posts\templates\posts\index.html:18
+msgid "To date:"
+msgstr "По дату:"
+
+#: .\posts\templates\posts\index.html:21
+msgid "Filter"
+msgstr "Фильтровать"
+
+#: .\posts\templates\posts\index.html:22
+msgid "Reset"
+msgstr "Сбросить"
+
+#: .\posts\templates\posts\index.html:31
+msgid "Category"
+msgstr "Категория"
+
+#: .\posts\templates\posts\index.html:32
+msgid "Published date"
+msgstr "Дата публикации"
+
+#: .\posts\templates\posts\index.html:40
+msgid "No posts found."
+msgstr "Постов не найдено."
+
+#: .\posts\templates\posts\login.html:5
+msgid "Login"
+msgstr "Вход"
+
+#: .\posts\templates\posts\login.html:19
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
+
+#: .\posts\templates\posts\post_detail.html:10
+msgid "Published"
+msgstr "Опубликовано"
+
+#: .\posts\templates\posts\post_detail.html:15
+msgid "Comments"
+msgstr "Комментарии"
+
+#: .\posts\templates\posts\post_detail.html:22
+msgid "Guest"
+msgstr "Гость"
+
+#: .\posts\templates\posts\post_detail.html:28
+msgid "Delete"
+msgstr "Удалить"
+
+#: .\posts\templates\posts\post_detail.html:32
+msgid "No comments"
+msgstr "Комментариев нет"
+
+#: .\posts\templates\posts\post_detail.html:39
+msgid "Add a comment"
+msgstr "Добавить комментарий"
+
+#: .\posts\templates\posts\post_detail.html:50
+msgid "Submit"
+msgstr "Опубликовать"
+
+#: .\posts\templates\posts\post_detail.html:53
+msgid "To leave a comment, please log in or register."
+msgstr "Чтобы оставить комментарий, войдите или зарегистрируйтесь."
+
+#: .\posts\templates\posts\register.html:5
+msgid "Registration"
+msgstr "Регистрация"
+
+#: .\posts\templates\posts\register.html:19
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"

@@ -1,0 +1,79 @@
+{% extends 'posts/base.html' %}
+{% load i18n %}
+
+{% block content %}
+
+<article class="mb-4">
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid my-3">
+    {% endif %}
+
+    <p>
+        <small class="text-muted">
+            {% trans "Опубликовано" %}: {{ post.created_at }}
+        </small>
+    </p>
+</article>
+
+<hr>
+
+<h2>{% trans "Комментарии" %}</h2>
+
+<ul class="list-group mb-4">
+    {% for comment in comments %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+                <strong>
+                    {% if comment.user %}
+                        {{ comment.user.username }}
+                    {% else %}
+                        {% trans "Гость" %}
+                    {% endif %}
+                </strong>:
+                {{ comment.content }}
+
+                <br>
+                <small class="text-muted">{{ comment.created_at }}</small>
+            </div>
+
+            {% if comment.can_delete %}
+                <a href="{% url 'delete_comment' comment.id %}"
+                   class="btn btn-sm btn-danger ms-3">
+                    {% trans "Удалить" %}
+                </a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li class="list-group-item">{% trans "Комментариев нет" %}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+{% if request.user.is_authenticated %}
+<h3>{% trans "Добавить комментарий" %}</h3>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">
+        {% trans "Опубликовать" %}
+    </button>
+</form>
+
+{% else %}
+<p>
+    {% trans "Чтобы оставить комментарий, войдите или зарегистрируйтесь." %}
+</p>
+{% endif %}
+
+{% endblock %}
